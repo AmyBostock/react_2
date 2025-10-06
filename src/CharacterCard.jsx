@@ -1,4 +1,4 @@
-function CharacterCard({ character }) {
+function CharacterCard({ character, onRemove }) {
     return (
         <div className="bg-white shadow-md rounded-xl p-4 flex flex-col items-center text-center hover:shadow-xl transition-shadow">
         <img
@@ -13,6 +13,14 @@ function CharacterCard({ character }) {
             Appears in: {character.films.slice(0, 2).join(", ")}
             </p>
         )}
+
+        {/* Remove button */}
+        <button
+            onClick={() => onRemove(character._id)}
+            className="mt-3 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm transition"
+        >
+            Remove
+        </button>
         </div>
     );
 }
